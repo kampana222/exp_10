@@ -16,7 +16,7 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo "Verifying Python syntax..."
-                bat "python -m py_compile app.py"
+                bat "py -m py_compile app.py"
             }
         }
 
@@ -29,7 +29,7 @@ pipeline {
 
         stage('4. Push Image to Registry') {
             steps {
-                echo "Pushing Docker images to local registry..."
+                echo "Pushing Docker images..."
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
@@ -42,7 +42,7 @@ pipeline {
         }
 
         failure {
-            echo "Pipeline failed!"
+            echo "Pipeline failed. Check the console output."
         }
     }
 }
